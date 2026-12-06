@@ -1,0 +1,6 @@
+id: t1
+kind: component
+name: "T1 push (absent)"
+tags: [tier, absent]
+lane: Push
+description: "No pre-push hook and no push recipe."

@@ -30,7 +30,10 @@ registry: a release is a SemVer git tag plus a GitHub release.
 - Change repo files with the Edit and Write tools, never `cat >`, `sed -i` or a heredoc through Bash: the command guard
   denies them and every denial costs a turn. For a change in many files, Write a script and run it. Reasons:
   [practices/agent-instructions.md](https://github.com/evocaslab/hq/blob/main/practices/agent-instructions.md).
-- Conformance: edit-rule-present
+- Conformance: edit-rule-present, dev-flow
+- Development flow: this repo follows [HQ dev-flow](https://github.com/evocaslab/hq/blob/main/practices/dev-flow.md)
+  (kind: library, a hook repo; release by tag `vX.Y.Z`); its path, with the tiers it lacks, is the Atlas model
+  `docs/architecture/dev-flow/`, updated with any change to hooks, workflows or release recipes.
 - Fix shellcheck findings, do not silence them; a `disable` needs a reason comment.
 - Release: move `Unreleased` in `CHANGELOG.md` into a `## [X.Y.Z] - date` section, update the README `rev:`, land,
   wait for green CI, then `git tag -a vX.Y.Z -m vX.Y.Z` and push the tag. `.github/workflows/release.yml` creates the
