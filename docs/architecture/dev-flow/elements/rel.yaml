@@ -1,0 +1,6 @@
+id: rel
+kind: component
+name: "Release (by hand)"
+tags: [tier, final]
+lane: Release
+description: "No tagging recipe and no release gate before the tag: an annotated vX.Y.Z tag is made and pushed by hand, and release.yml creates the GitHub release from the changelog section. just rel-check checks an existing tag."

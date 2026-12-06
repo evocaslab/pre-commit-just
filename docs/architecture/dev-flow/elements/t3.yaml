@@ -1,0 +1,6 @@
+id: t3
+kind: component
+name: "T3 CI on main"
+tags: [tier]
+lane: Main
+description: "GitHub Actions ci.yml on main and pull requests: just q-fast and q-test on Linux, q-test on macOS (bash 3.2)."
