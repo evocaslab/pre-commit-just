@@ -11,7 +11,8 @@ registry: a release is a SemVer git tag plus a GitHub release.
 - `pre-commit-just.sh`: the hook. Bash 3.2 compatible (macOS), `set -euo pipefail`, shellcheck `enable=all`, shfmt.
 - `.pre-commit-hooks.yaml`: the hook definition. Keep `files:` identical to the local hook in `.pre-commit-config.yaml`.
 - `tests/test.sh`: runs the script directly and through `prek try-repo` (spaces in paths, modules, broken files).
-- The repo is small and personal: commit to `main` directly, no PRs.
+- The repo is small and personal: no review is needed, but `main` takes a change only by a pull request with the
+  required check `gate`.
 
 ## Commands
 
@@ -34,6 +35,13 @@ registry: a release is a SemVer git tag plus a GitHub release.
 - Development flow: this repo follows [HQ dev-flow](https://github.com/evocaslab/hq/blob/main/practices/dev-flow.md)
   (kind: library, a hook repo; release by tag `vX.Y.Z`); its path, with the tiers it lacks, is the Atlas model
   `docs/architecture/dev-flow/`, updated with any change to hooks, workflows or release recipes.
+- T0 commit: the prek commit hooks. T1 push: `just q-check`, advisory. T2 landing: a pull request with the required
+  check `gate`. T3 after merge: `ci.yml` on `main`. T4 nightly: none. A red T3 or T4 blocks a deploy and a release
+  tag, never a landing.
+- A refusal at commit or landing is fixed at its cause on the branch, then run again. Never `--no-verify` or `SKIP=`,
+  never a hand-written push to main; a weakened gate needs a `Gate-change:` line.
+- WIP is committed and pushed to the work branch too. An unlanded or WIP branch merges `origin/main` first, then
+  continues, and lands only by the dev flow.
 - Fix shellcheck findings, do not silence them; a `disable` needs a reason comment.
 - Release: move `Unreleased` in `CHANGELOG.md` into a `## [X.Y.Z] - date` section, update the README `rev:`, land,
   wait for green CI, then `git tag -a vX.Y.Z -m vX.Y.Z` and push the tag. `.github/workflows/release.yml` creates the
