@@ -6,7 +6,7 @@ needs:
   - kind: tool
     name: bash
     min: "3.2"
-    contexts: [run, develop, test, ci]
+    contexts: [run, develop, test, ci, release]
     level: required
     why: the hook is a bash 3.2 script (macOS ships 3.2)
     check: command
@@ -14,7 +14,7 @@ needs:
   - kind: tool
     name: just
     min: "1.40"
-    contexts: [run, develop, test, ci]
+    contexts: [run, develop, test, ci, release]
     level: required
     why: the hook runs `just --fmt` and fails without just on PATH
     check: command
@@ -28,7 +28,7 @@ needs:
     fix: install git
   - kind: tool
     name: prek
-    contexts: [develop, test, ci]
+    contexts: [develop, test, ci, release]
     level: required
     why: runs the quality gate hooks; tests/test.sh runs the hook through `prek try-repo`
     check: command
@@ -42,7 +42,7 @@ needs:
     fix: curl -LsSf https://astral.sh/uv/install.sh | sh # bulwark:ignore agent-pipe-to-shell install hint text, never run by a script
   - kind: tool
     name: node
-    contexts: [develop, ci]
+    contexts: [develop, ci, release]
     level: required
     why: the markdownlint and prettier hooks need Node.js on PATH
     check: command
@@ -56,7 +56,7 @@ needs:
     check: command
     fix: install GitHub CLI, then gh auth login
   - kind: network
-    contexts: [develop, test, ci]
+    contexts: [develop, test, ci, release]
     level: required
     why: prek fetches hook repos, tests run `prek try-repo`, pushes go to GitHub
     check: none

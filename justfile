@@ -1,4 +1,4 @@
-# pre-commit-just recipes. Run `just` for the list. Prefixes: q- quality, dev- setup, rel- release.
+# pre-commit-just recipes. Run `just` for the list. Prefixes: q- quality, dev- setup, rel- release checks.
 
 set shell := ["bash", "-euo", "pipefail", "-c"]
 
@@ -24,6 +24,11 @@ q-test:
 [group('dev')]
 dev-hooks:
     prek install
+
+# Run the gate, then tag `v<version>` on a clean main equal to origin/main; `push` also pushes the tag.
+[group('release')]
+release version push="": q-check
+    scripts/release.sh "{{ version }}" "{{ push }}"
 
 # Fail unless the tag (default: the latest one) has a section in CHANGELOG.md and points at a commit on main.
 [group('release')]

@@ -1,3 +1,5 @@
 # IDE state (JetBrains, VS Code) stays local.
 .idea/
 .vscode/
+# Local git worktrees of agent sessions.
+.worktrees/
