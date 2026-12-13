@@ -16,7 +16,7 @@ flowchart LR
 
 ## Containers
 
-One bash script, `pre-commit-just.sh`, and its hook definition, `.pre-commit-hooks.yaml` (language `script`). `tests/test.sh` runs the script directly and through `prek try-repo`. `scripts/needs.py` is a vendored helper for the `needs.yaml` table, not part of the hook.
+One bash script, `pre-commit-just.sh`, and its hook definition, `.pre-commit-hooks.yaml` (language `script`). `tests/test.sh` runs the script directly and through `prek try-repo`. `needs` is an installed app for the `needs.yaml` table, not part of the hook.
 
 ## Invariants
 
