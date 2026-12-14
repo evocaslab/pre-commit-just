@@ -35,7 +35,7 @@ registry: a release is a SemVer git tag plus a GitHub release.
 - Development flow: this repo follows [HQ dev-flow](https://github.com/evocaslab/hq/blob/main/practices/dev-flow.md)
   (kind: library, a hook repo; release by tag `vX.Y.Z`); its path, with the tiers it lacks, is the Atlas model
   `docs/architecture/dev-flow/`, updated with any change to hooks, workflows or release recipes.
-- T0 commit: the prek commit hooks. T1 push: `just q-check`, advisory. T2 landing: a pull request with the required
+- T0 commit: the `prek` commit hooks. T1 push: `just q-check`, advisory. T2 landing: a pull request with the required
   check `gate`. T3 after merge: `ci.yml` on `main`. T4 nightly: `nightly.yml` (`just q-check`
   and `just q-secrets` on `main`). A red T3 or T4 blocks a deploy and a release tag, never a landing.
 - A refusal at commit or landing is fixed at its cause on the branch, then run again. Never `--no-verify` or `SKIP=`,
