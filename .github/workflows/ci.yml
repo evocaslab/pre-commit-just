@@ -33,8 +33,9 @@ jobs:
       - run: just q-test
 
   macos:
-    # macOS ships bash 3.2: the hook must work there.
-    runs-on: macos-latest
+    # macOS ships bash 3.2: the hook must work there, on any CPU. Intel, because hosted arm64 runners often
+    # never pick the job up (capacity), which leaves CI on main red.
+    runs-on: macos-15-intel
     permissions:
       contents: read
     steps:
