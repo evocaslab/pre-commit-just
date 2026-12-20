@@ -13,7 +13,7 @@ fails the hook with the `just` error.
 Every software project keeps a list of everyday shortcut commands—much like a kitchen recipe card—in a plain text
 file. Before you save a new version of your work, this tool automatically steps in like a tidy proofreader,
 straightening out spacing and layout in those command files. If a file already looks neat, it leaves it untouched;
-if a typo or broken instruction would stop the commands from working, it catches the mistake right away and stops
+if a file has a syntax error that would stop the commands from working, it catches the mistake right away and stops
 the save. That way, everyone on the team reads and shares clean, consistent command files without having to fix
 the formatting by hand.
 
