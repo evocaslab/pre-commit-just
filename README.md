@@ -18,7 +18,8 @@ A [pre-commit] / [prek] hook that runs `just --fmt` on every [just] file it find
 fails the hook with the `just` error.
 
 Status: in use (latest release v0.2.2, 0.x). Why the history and tags are kept as they are:
-[decision records](docs/decisions/). Security reports: [SECURITY.md](SECURITY.md).
+[decision records](docs/decisions/). What changed: [CHANGELOG.md](CHANGELOG.md). Goals and the tests that prove them:
+[user stories](docs/user-stories.md). Security reports: [SECURITY.md](SECURITY.md).
 
 ## In plain words
 

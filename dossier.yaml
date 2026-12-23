@@ -2,6 +2,10 @@
 # Each part: `present` with its paths, or `exempt` with a reason.
 schema: 1
 kind: cli
+# no manifest: the release tag is the only version source (dossier 0.6.0 or newer)
+version: tag
+boundaries: # the invariant of ARCHITECTURE.md: the published and the local hook match the same files
+  cmd: [bash, scripts/boundaries.sh]
 parts:
   identity:
     present: [brand/brand.yaml, docs/brand.md]

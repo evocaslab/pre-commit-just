@@ -20,7 +20,7 @@ One bash script, `pre-commit-just.sh`, and its hook definition, `.pre-commit-hoo
 
 ## Invariants
 
-- The hook's `files:` pattern in `.pre-commit-hooks.yaml` is the same as the local hook in `.pre-commit-config.yaml`.
+- The hook's `files:` pattern in `.pre-commit-hooks.yaml` is the same as the local hook in `.pre-commit-config.yaml` (`scripts/boundaries.sh`, run by `dossier check boundaries`).
 - Without `just` on `PATH` the hook fails with a message, never silently passes.
 - A file `just` cannot parse is left unchanged and fails the hook.
 - Released tags are not moved again (the one rewrite of 2026-11-28 is in CHANGELOG.md): many repos pin them in `rev`.
