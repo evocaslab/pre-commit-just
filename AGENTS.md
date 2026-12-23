@@ -4,6 +4,8 @@ A pre-commit / prek hook repo: `format-justfile` runs `just --fmt` on `justfile`
 files. The hook is `.pre-commit-hooks.yaml` (entry `pre-commit-just.sh`, language `script`). Pure bash, no package
 registry: a release is a SemVer git tag plus a GitHub release.
 
+- Versioning: tag (consumers pin the release tag; there is no manifest to carry a second copy).
+
 - The README is the front door: it starts with how to run the repo and is updated in the same commit as any change to a command, recipe, config key, check or layout; run its Quick start once before landing ([HQ docs-match-code](https://github.com/evocaslab/hq/blob/main/practices/docs-match-code.md#the-readme-is-the-front-door)).
 
 ## Layout
