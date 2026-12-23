@@ -17,6 +17,9 @@ A [pre-commit] / [prek] hook that runs `just --fmt` on every [just] file it find
 `.justfile`, `Justfile` and `*.just` modules. Files that need no change are left alone; a file `just` cannot parse
 fails the hook with the `just` error.
 
+Status: in use (latest release v0.2.2, 0.x). Why the history and tags are kept as they are:
+[decision records](docs/decisions/). Security reports: [SECURITY.md](SECURITY.md).
+
 ## In plain words
 
 Every software project keeps a list of everyday shortcut commands—much like a kitchen recipe card—in a plain text
@@ -26,7 +29,7 @@ if a file has a syntax error that would stop the commands from working, it catch
 the save. That way, everyone on the team reads and shares clean, consistent command files without having to fix
 the formatting by hand.
 
-## Usage
+## Quick start
 
 [just] must be on `PATH` (the hook fails with a message otherwise). Add to `.pre-commit-config.yaml`:
 
