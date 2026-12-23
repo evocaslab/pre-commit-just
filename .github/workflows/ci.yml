@@ -33,9 +33,9 @@ jobs:
       - run: just q-test
 
   macos:
-    # macOS ships bash 3.2: the hook must work there, on any CPU. Intel, because hosted arm64 runners often
-    # never pick the job up (capacity), which leaves CI on main red.
-    runs-on: macos-15-intel
+    # macOS ships bash 3.2: the hook must work there, on any CPU. Which hosted image gets a runner changes:
+    # arm64 and then macos-15-intel often never picked the job up (capacity), which leaves CI on main red.
+    runs-on: macos-26-intel
     permissions:
       contents: read
     steps:
