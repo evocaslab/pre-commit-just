@@ -67,6 +67,10 @@ case "${message}" in
   *"'just' binary not found"*) ;;
   *) fail "missing-just message not shown: ${message}" ;;
 esac
+case "${message}" in
+  *"uv tool install rust-just"*) ;;
+  *) fail "missing-just message does not say how to install: ${message}" ;;
+esac
 
 # 5. Through prek: the hook picks the right files and rewrites them.
 repo="${work}/repo"
@@ -78,12 +82,17 @@ unformatted "${repo}/justfile"
 unformatted "${repo}/sub dir/tools.just"
 printf 'robust:\n  echo   hi\n' >"${repo}/robust"
 printf 'adjust:\n  echo   hi\n' >"${repo}/adjust.txt"
+# `just` finds a justfile whatever the case of its name.
+unformatted "${repo}/upper/JustFile"
+unformatted "${repo}/dotted/.JUSTFILE"
 git -C "${repo}" add .
 # The repo under test is the working tree (prek try-repo also takes uncommitted changes).
 (cd "${repo}" && prek try-repo "${root}" format-justfile --all-files >/dev/null 2>&1) &&
   fail "prek must report the files the hook rewrote"
 formatted "${repo}/justfile" || fail "prek: justfile was not formatted"
 formatted "${repo}/sub dir/tools.just" || fail "prek: sub dir/tools.just was not formatted"
+formatted "${repo}/upper/JustFile" || fail "prek: upper/JustFile was not formatted"
+formatted "${repo}/dotted/.JUSTFILE" || fail "prek: dotted/.JUSTFILE was not formatted"
 grep -q 'echo   hi' "${repo}/robust" || fail "prek: a file named robust was touched"
 grep -q 'echo   hi' "${repo}/adjust.txt" || fail "prek: adjust.txt was touched"
 
