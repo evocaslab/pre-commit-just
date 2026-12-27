@@ -75,7 +75,7 @@ repos:
         name: Format Justfile files
         language: script
         entry: pre-commit-just.sh
-        files: '(^|/)\.?[jJ]ustfile$|\.just$'
+        files: '(^|/)\.?(?i:justfile)$|\.just$'
 
       - id: needs-fresh
         # needs.yaml lints, matches the ci workflows, and the README table is current.

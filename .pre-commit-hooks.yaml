@@ -4,4 +4,4 @@
   language: script
   entry: pre-commit-just.sh
   # A file named justfile or .justfile in any case, or a *.just module.
-  files: '(^|/)\.?[jJ]ustfile$|\.just$'
+  files: '(^|/)\.?(?i:justfile)$|\.just$'
