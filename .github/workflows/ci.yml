@@ -31,18 +31,4 @@ jobs:
         # pre-commit-update bumps hook revisions: not a CI check.
         run: just q-fast
       - run: just q-test
-
-  macos:
-    # macOS ships bash 3.2: the hook must work there, on any CPU. Which hosted image gets a runner changes:
-    # arm64 and then macos-15-intel often never picked the job up (capacity), which leaves CI on main red.
-    runs-on: macos-26-intel
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      - run: uv tool install rust-just && uv tool install prek && just --version
-      - run: /bin/bash --version | head -1
-      - run: just q-test
+  # macOS runs nightly and before a release (nightly-macos.yml), not on a pull request or main run.

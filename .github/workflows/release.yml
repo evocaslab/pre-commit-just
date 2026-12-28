@@ -7,8 +7,15 @@ on:
 permissions: {}
 
 jobs:
+  # Pull requests and main skip macOS: nothing is published before it passed on the tag.
+  macos:
+    permissions:
+      contents: read
+    uses: $/.github/workflows/nightly-macos.yml
+
   github-release:
     # No package registry: a release is the tag plus a GitHub release with the changelog section.
+    needs: macos
     runs-on: ubuntu-latest
     permissions:
       contents: write
