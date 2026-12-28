@@ -64,7 +64,8 @@ just             # all recipes
 ```
 
 `tests/test.sh` runs the script directly and through `prek try-repo`. A daily `nightly` workflow runs the same gate
-on `main`; `just release <X.Y.Z> [push]` runs it again before tagging ([AGENTS.md](AGENTS.md)).
+on `main`; `just release <X.Y.Z> [push]` runs it again before tagging ([AGENTS.md](AGENTS.md)). Pull requests are
+tested on Linux; the macOS tests run daily (`nightly-macos`), by hand, and before a release is published.
 
 ## License
 
