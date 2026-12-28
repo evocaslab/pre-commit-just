@@ -3,4 +3,4 @@ kind: component
 name: "T0 commit"
 tags: [tier]
 lane: Commit
-description: "prek pre-commit hooks (just dev-hooks installs them): file checks, shellcheck, shfmt, markdownlint, zizmor, prettier, gitleaks, format-justfile from this tree (a justfile named in any case, and *.just), needs.yaml. Blocks the commit. The `dev-flow` hook runs `tierline check` on the flow's wiring."
+description: "prek pre-commit hooks (just dev-hooks installs them): file checks, shellcheck, shfmt, markdownlint, zizmor, prettier, gitleaks, format-justfile from this tree (a justfile named in any case, and *.just), needs.yaml, `dossier readme-current`. Blocks the commit. The `dev-flow` hook runs `tierline check` on the flow's wiring."
