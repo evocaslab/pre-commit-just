@@ -68,6 +68,13 @@ repos:
         stages: [manual]
         always_run: true
 
+  - repo: https://github.com/evocaslab/dossier
+    # The generated README badges match the repo.
+    rev: v0.8.2
+    hooks:
+      - id: dossier
+        args: [readme-current]
+
   - repo: local
     hooks:
       # The hook under development, from this working tree (the same entry as .pre-commit-hooks.yaml).

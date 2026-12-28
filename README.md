@@ -9,7 +9,11 @@
 <!-- markdownlint-enable MD033 -->
 <!-- brand:end -->
 
-[![CI](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml)
+<!-- dossier:readme-badges:start -->
+
+[![CI](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/tag/evocaslab/pre-commit-just?sort=semver&label=release)](https://github.com/evocaslab/pre-commit-just/tags) [![License](https://img.shields.io/github/license/evocaslab/pre-commit-just)](https://github.com/evocaslab/pre-commit-just/blob/HEAD/LICENSE.txt)
+
+<!-- dossier:readme-badges:end -->
 
 Moved to evocaslab/pre-commit-just on 2026-12-01; the old URL redirects.
 
