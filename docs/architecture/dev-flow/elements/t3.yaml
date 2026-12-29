@@ -3,4 +3,4 @@ kind: component
 name: "T3 CI on main"
 tags: [tier]
 lane: Main
-description: "GitHub Actions ci.yml on main and pull requests: just q-fast and q-test on Linux. No macOS job: the macOS run is in T4."
+description: "GitHub Actions ci.yml on main and pull requests: just q-fast and q-test on Linux, then the hook tests again under bash 3.2 (tests/bash32.sh). No macOS job: the macOS run is in T4."

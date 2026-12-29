@@ -31,4 +31,10 @@ jobs:
         # pre-commit-update bumps hook revisions: not a CI check.
         run: just q-fast
       - run: just q-test
+      # The macOS run is not part of this gate: run the same tests with the hook under bash 3.2 here.
+      - name: Hook tests under bash 3.2 (the macOS system bash version)
+        run: |
+          dir="$RUNNER_TEMP/bash32"
+          tests/bash32.sh "$dir"
+          PATH="$dir:$PATH" bash -c 'echo "bash $BASH_VERSION"; exec bash tests/test.sh'
   # macOS runs nightly and before a release (nightly-macos.yml), not on a pull request or main run.
