@@ -48,6 +48,8 @@ the formatting by hand.
 Works the same with `pre-commit` and `prek`, on Linux and macOS (bash 3.2). In CI, install `just` first, for example
 `uv tool install rust-just`.
 
+Other hooks for `just`, and when to pick them: [WHY.md](WHY.md).
+
 ## Use with AI agents
 
 The repo ships one agent skill, [skills/pre-commit-just/SKILL.md](skills/pre-commit-just/SKILL.md): the config lines
