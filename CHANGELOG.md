@@ -8,7 +8,13 @@ and the project uses [Semantic Versioning](https://semver.org/).
 ### Added
 
 - An agent skill in `skills/pre-commit-just/`, plus public-repo docs: brand kit, `ARCHITECTURE.md`, user stories, a
-  decision record and `dossier.yaml`. The hook itself is unchanged.
+  decision record and `dossier.yaml`.
+
+### Hook fixes
+
+- A justfile named in another case, such as `JustFile` or `.JUSTFILE`, was skipped without a word; `just` reads it, so
+  the hook formats it too.
+- The message for a missing `just` says how to install it.
 
 ### Repository history
 

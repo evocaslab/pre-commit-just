@@ -9,7 +9,11 @@
 <!-- markdownlint-enable MD033 -->
 <!-- brand:end -->
 
-[![CI](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml)
+<!-- dossier:readme-badges:start -->
+
+[![CI](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml/badge.svg)](https://github.com/evocaslab/pre-commit-just/actions/workflows/ci.yml) [![Release](https://img.shields.io/github/v/tag/evocaslab/pre-commit-just?sort=semver&label=release)](https://github.com/evocaslab/pre-commit-just/tags) [![License](https://img.shields.io/github/license/evocaslab/pre-commit-just)](https://github.com/evocaslab/pre-commit-just/blob/HEAD/LICENSE.txt)
+
+<!-- dossier:readme-badges:end -->
 
 Moved to evocaslab/pre-commit-just on 2026-12-01; the old URL redirects.
 
@@ -60,7 +64,9 @@ just             # all recipes
 ```
 
 `tests/test.sh` runs the script directly and through `prek try-repo`. A daily `nightly` workflow runs the same gate
-on `main`; `just release <X.Y.Z> [push]` runs it again before tagging ([AGENTS.md](AGENTS.md)).
+on `main`; `just release <X.Y.Z> [push]` runs it again before tagging ([AGENTS.md](AGENTS.md)). Pull requests are
+tested on Linux, also under bash 3.2 (`tests/bash32.sh`); the macOS tests run daily (`nightly-macos`), by hand, and
+before a release is published.
 
 ## License
 

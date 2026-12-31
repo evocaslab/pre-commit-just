@@ -3,4 +3,4 @@ kind: component
 name: "T4 nightly"
 tags: [tier]
 lane: Nightly
-description: ".github/workflows/nightly.yml, daily on main (GitHub-hosted, Linux): just q-check and just q-secrets. Dependabot bumps the GitHub actions."
+description: ".github/workflows/nightly.yml, daily on main (GitHub-hosted, Linux): just q-check and just q-secrets. .github/workflows/nightly-macos.yml, daily, by hand and before a release: just q-test on macOS (bash 3.2, macos-26-intel runner); its verdict job says NOT RUN when no runner came. Dependabot bumps the GitHub actions."

@@ -68,6 +68,13 @@ repos:
         stages: [manual]
         always_run: true
 
+  - repo: https://github.com/evocaslab/dossier
+    # The generated README badges match the repo.
+    rev: 1e760f1c8ee5cbb83e2d43258864e3ece9cb40d1 # v0.10.0
+    hooks:
+      - id: dossier
+        args: [readme-current]
+
   - repo: local
     hooks:
       # The hook under development, from this working tree (the same entry as .pre-commit-hooks.yaml).
@@ -75,7 +82,7 @@ repos:
         name: Format Justfile files
         language: script
         entry: pre-commit-just.sh
-        files: '(^|/)\.?[jJ]ustfile$|\.just$'
+        files: '(^|/)\.?(?i:justfile)$|\.just$'
 
       - id: needs-fresh
         # needs.yaml lints, matches the ci workflows, and the README table is current.

@@ -12,8 +12,8 @@ set -o pipefail
 set -o nounset
 
 if ! command -v just >/dev/null 2>&1; then
-  # Install `just` in the CI job too, see https://just.systems/man/en/packages.html.
   echo >&2 "Error: 'just' binary not found; the format-justfile hook cannot run."
+  echo >&2 "Install it, in CI too: uv tool install rust-just, or see https://just.systems/man/en/packages.html"
   exit 1
 fi
 
