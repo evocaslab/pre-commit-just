@@ -13,7 +13,7 @@ registry: a release is a SemVer git tag plus a GitHub release.
 - `pre-commit-just.sh`: the hook. Bash 3.2 compatible (macOS), `set -euo pipefail`, shellcheck `enable=all`, shfmt.
 - `.pre-commit-hooks.yaml`: the hook definition. Keep `files:` identical to the local hook in `.pre-commit-config.yaml`.
 - `tests/test.sh`: runs the script directly and through `prek try-repo` (spaces in paths, modules, broken files).
-- `tests/release.sh`: every refusal of `scripts/release.sh`, and the run that tags, in a scratch repo.
+- `tests/release.sh`: every refusal of `scripts/release.sh` and `just rel-check`, and the runs that pass, in a scratch repo.
 - `tests/bash32.sh`: a real bash 3.2 on Linux (needs docker); the CI `gate` runs the hook tests under it as well.
 - The repo is small and personal: no review is needed, but `main` takes a change only by a pull request with the
   required check `gate`.
