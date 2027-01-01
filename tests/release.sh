@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
-# Tests for scripts/release.sh: every refusal, and the one run that tags, in a scratch repo with its own origin.
+# Tests for scripts/release.sh and `just rel-check`: every refusal, and the runs that pass, in a scratch repo with its own origin.
 #
-# Usage: tests/release.sh      (needs `git`; `just q-test` runs it)
+# Usage: tests/release.sh      (needs `git` and `just`; `just q-test` runs it)
 
 set -o errexit
 set -o pipefail
@@ -68,10 +68,46 @@ new_repo tagged
 git -C "${repo}" tag v0.3.0
 expect 1 "release: tag v0.3.0 exists" 0.3.0
 
+new_repo changelog
+echo '## [0.2.0]' >"${repo}/CHANGELOG.md"
+git -C "${repo}" commit --quiet -am change
+git -C "${repo}" push --quiet origin main
+expect 1 "release: CHANGELOG.md has no '## [0.3.0]' section" 0.3.0
+
+new_repo readme
+echo 'rev: "v0.2.0"' >"${repo}/README.md"
+git -C "${repo}" commit --quiet -am change
+git -C "${repo}" push --quiet origin main
+expect 1 'release: the README example does not use rev "v0.3.0"' 0.3.0
+
 # The same repo, untouched, is accepted: the refusals above come from the one change each made.
 new_repo accepted
 expect 0 "release: created tag v0.3.0" 0.3.0
 git -C "${repo}" rev-parse --quiet --verify refs/tags/v0.3.0 >/dev/null || fail "accepted: no tag"
+
+# rel_check <exit code> <message>: `just rel-check v0.3.0` of this repo's justfile, run in ${repo}.
+rel_check() {
+  local got=0 output
+  output="$(just --justfile "${root}/justfile" --working-directory "${repo}" rel-check v0.3.0 2>&1)" || got=$?
+  [[ ${got} -eq $1 ]] || fail "rel-check ${repo##*/}: exit ${got}, want $1: ${output}"
+  case "${output}" in
+    *"$2"*) ;;
+    *) fail "rel-check ${repo##*/}: '$2' not shown: ${output}" ;;
+  esac
+}
+
+new_repo consistent
+git -C "${repo}" tag v0.3.0
+rel_check 0 "v0.3.0 is consistent"
+echo '## [0.2.0]' >"${repo}/CHANGELOG.md"
+rel_check 1 "CHANGELOG.md has no section for v0.3.0"
+git -C "${repo}" checkout --quiet CHANGELOG.md
+echo 'rev: "v0.2.0"' >"${repo}/README.md"
+rel_check 1 "README.md example does not use rev v0.3.0"
+git -C "${repo}" checkout --quiet README.md
+git -C "${repo}" commit --quiet --allow-empty -m side
+git -C "${repo}" tag --force v0.3.0 >/dev/null
+rel_check 1 "v0.3.0 is not on origin/main"
 
 if [[ ${failures} -gt 0 ]]; then
   echo >&2 "${failures} check(s) failed"
