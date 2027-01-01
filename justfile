@@ -15,10 +15,11 @@ q-check: q-fast q-test
 q-fast:
     SKIP=pre-commit-update prek run --all-files
 
-# Test the format-justfile hook, directly and through prek.
+# Test the format-justfile hook (directly and through prek) and the release script.
 [group('quality')]
 q-test:
     tests/test.sh
+    tests/release.sh
 
 # Install the git hooks (once per clone).
 [group('dev')]
